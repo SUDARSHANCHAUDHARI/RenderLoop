@@ -6,14 +6,19 @@ function load(): Set<string> {
   if (typeof window === 'undefined') return new Set()
   try {
     const raw = localStorage.getItem(KEY)
-    return new Set(raw ? JSON.parse(raw) : [])
+    const parsed: unknown = raw ? JSON.parse(raw) : []
+    return new Set(Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : [])
   } catch {
     return new Set()
   }
 }
 
 function save(ids: Set<string>) {
-  localStorage.setItem(KEY, JSON.stringify([...ids]))
+  try {
+    localStorage.setItem(KEY, JSON.stringify([...ids]))
+  } catch {
+    // storage blocked or full: keep favorites in memory only
+  }
 }
 
 export function useFavorites() {

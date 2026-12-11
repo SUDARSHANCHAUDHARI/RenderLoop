@@ -26,7 +26,9 @@ export function usePlaylist() {
     setIsPlaying(false)
   }, [])
 
+  // count 0 would make the index NaN and break playback until reload
   const next = useCallback((count: number) => {
+    if (count <= 0) return
     setIndex(prev =>
       isShuffled
         ? Math.floor(Math.random() * count)
@@ -35,6 +37,7 @@ export function usePlaylist() {
   }, [isShuffled])
 
   const prev = useCallback((count: number) => {
+    if (count <= 0) return
     setIndex(prev => (prev - 1 + count) % count)
   }, [])
 
