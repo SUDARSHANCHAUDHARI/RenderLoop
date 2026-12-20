@@ -62,7 +62,7 @@ needs **no API keys, backend, or environment variables**.
 
 It's a static export (`output: "export"`): `npx next build` produces `out/`,
 served as-is by the shared `web-sites` Cloudflare Worker at
-`renderloop.web.sudarshantechlabs.com`.
+`renderloop-web.sudarshantechlabs.com`.
 A push to `main` does not deploy: after a change, redeploy from the `stl-edge` repo.
 
 ## License
